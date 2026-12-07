@@ -20,7 +20,8 @@ def test_tampered_token_rejected():
 def test_expired_token_rejected(monkeypatch):
     token=mint_token('alice',['tickets:read'],ttl=1)
     import security
-    monkeypatch.setattr(security.time,'time',lambda: int(time.time())+3)
+    now=time.time()
+    monkeypatch.setattr(security.time,'time',lambda: now+3)
     with pytest.raises(SecurityError): authenticate(token,'tickets:read')
 
 def test_prompt_injection_query_rejected():

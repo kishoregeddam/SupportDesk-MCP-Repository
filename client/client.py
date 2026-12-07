@@ -42,7 +42,7 @@ async def run(args):
         print(json.dumps({'approval_required':True,'ticket':ticket},indent=2))
         if input(f"Close ticket {args.ticket_id}? Type 'yes' to approve: ").strip().lower()!='yes':
             print('Cancelled; no change was made.'); return
-        approval=mint_token(USER,['ticket:close'],ttl=60)
+        approval=mint_token(USER,[f'ticket:close:{args.ticket_id}'],ttl=60)
         result=await invoke('close_ticket',{'ticket_id':args.ticket_id,'access_token':read_token,'approval_token':approval})
     print(json.dumps(result,indent=2,ensure_ascii=False))
 def main():

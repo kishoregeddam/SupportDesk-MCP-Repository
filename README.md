@@ -18,7 +18,16 @@ confirmation plus a separately scoped signed approval token before closing a tic
 - Input guardrails: control-character removal, query length limits and prompt-injection phrase rejection.
 - Tool-poisoning guardrail: returned ticket text is bounded, marked untrusted and flagged when instruction-like text appears.
 - Human-in-the-loop: ticket closure requires exact-ticket confirmation and server-side approval-token validation.
-- Threat model with trust boundaries, data flows, risks and mitigations in `docs/security.md`.
+
+## Security review artifacts
+This repository includes a decision-focused review for the SupportDesk agent:
+- [Security architecture ADR: principals, trust boundaries and data classification](docs/adr-security-review.md)
+- [STRIDE threat model: six categories, risks, mitigations and residual risk](docs/stride-threat-model.md)
+- [Governance policy matrix](docs/policy-matrix.md)
+- [Prompt-injection / tool-poisoning incident-response runbook](docs/incident-response.md)
+- [Top-risk monitoring signals and alert rules](docs/monitoring-and-alerts.md)
+
+The detailed implementation threat model is also available in [docs/security.md](docs/security.md), with the system flow in [docs/architecture.md](docs/architecture.md).
 
 ## Architecture
 See [docs/architecture.md](docs/architecture.md) for the Mermaid diagram and request flow.
@@ -62,16 +71,11 @@ pip install pytest
 pytest -q
 ```
 
-## Documentation
-- [Architecture and data flow](docs/architecture.md)
-- [Threat model and security controls](docs/security.md)
-- [MCP tool catalogue](docs/tools.md)
-- [Reproducible demo scenarios](docs/demo_logs.md)
-
 ## Production hardening
 The sample uses a shared HMAC secret and local stdio process isolation, not a remotely
 deployed OAuth authorization server. Production should add OAuth 2.1 resource/audience
 binding, key rotation/revocation, rate limiting, durable replay prevention, tenant isolation,
 encrypted audit storage, managed secrets and an approval service with verified approver
-identity. Do not expose the sample ticket-close operation to production systems without
-change-management integration.
+identity. PII redaction, DLP, business-hours policy enforcement for any future finance tools,
+and production monitoring/alert delivery must be integrated before production use. This
+repository is a security review/reference lab, not a production certification.

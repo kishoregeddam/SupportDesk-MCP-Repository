@@ -47,11 +47,11 @@ def analyze_ticket_trends(access_token: str) -> dict[str, Any]:
 
 @mcp.tool()
 def close_ticket(ticket_id: int, access_token: str, approval_token: str) -> dict[str, Any]:
+    ticket_id = validate_ticket_id(ticket_id)
     caller = require(access_token, 'tickets:read')
-    approver = require(approval_token, 'ticket:close')
+    approver = require(approval_token, f'ticket:close:{ticket_id}')
     if caller['sub'] != approver['sub']:
         raise PermissionError('Approval subject does not match authenticated caller')
-    ticket_id = validate_ticket_id(ticket_id)
     tickets = load_tickets()
     for ticket in tickets:
         if ticket.get('id') == ticket_id:

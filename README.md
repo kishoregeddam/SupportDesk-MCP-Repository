@@ -14,7 +14,7 @@ confirmation plus a separately scoped signed approval token before closing a tic
 - Python MCP server with ticket search, ticket details, trend analysis and ticket closure.
 - Python MCP client / agent routes user requests through MCP tools over stdio.
 - HMAC-SHA256 bearer tokens with subject, audience, expiry and scopes.
-- Separate read scope (`tickets:read`) and sensitive-write approval scope (`ticket:close`).
+- Separate read scope (`tickets:read`) and sensitive-write approval scope (`ticket:close:{ticket_id}`).
 - Input guardrails: control-character removal, query length limits and prompt-injection phrase rejection.
 - Tool-poisoning guardrail: returned ticket text is bounded, marked untrusted and flagged when instruction-like text appears.
 - Human-in-the-loop: ticket closure requires exact-ticket confirmation and server-side approval-token validation.
@@ -46,7 +46,7 @@ python client/client.py close 1001
 ```
 The close command displays the target ticket and asks the operator to type `yes`. Any
 other response cancels. Only after confirmation does the client mint a short-lived
-`ticket:close` approval token, which the server validates before writing.
+`ticket:close:{ticket_id}` approval token, which the server validates before writing.
 
 ## Reproduce the security controls
 1. Configure a random `SUPPORTDESK_MCP_SECRET` in `.env`.

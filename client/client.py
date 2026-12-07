@@ -14,7 +14,8 @@ if len(SECRET)<32:
     raise SystemExit('Set SUPPORTDESK_MCP_SECRET (at least 32 characters) in .env')
 SERVER=ROOT/'server'/'server.py'
 async def invoke(tool: str, arguments: dict):
-    env=dict(os.environ)
+    # Pass only the one server credential; do not inherit unrelated parent secrets.
+    env={'SUPPORTDESK_MCP_SECRET':SECRET}
     params=StdioServerParameters(command=sys.executable,args=[str(SERVER)],env=env,cwd=str(ROOT))
     async with stdio_client(params) as (read,write):
         async with ClientSession(read,write) as session:

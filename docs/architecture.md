@@ -21,7 +21,7 @@ flowchart LR
 1. Operator to client: command-line arguments and confirmation input are untrusted.
 2. Client to MCP server: stdio is process-isolated but not a substitute for application authentication; every tool call includes a signed, expiring credential.
 3. Server to ticket data: tool output is untrusted; fields are sanitized, bounded and tagged.
-4. Sensitive write path: ticket closure requires a separate `ticket:close` scoped token created only after explicit interactive confirmation.
+4. Sensitive write path: ticket closure requires a separate `ticket:close:{ticket_id}` scoped token created only after explicit interactive confirmation.
 
 ## Request flow
 1. Client routes a support request to one fixed MCP tool.

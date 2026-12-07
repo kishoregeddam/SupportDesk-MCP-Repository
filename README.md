@@ -79,3 +79,16 @@ encrypted audit storage, managed secrets and an approval service with verified a
 identity. PII redaction, DLP, business-hours policy enforcement for any future finance tools,
 and production monitoring/alert delivery must be integrated before production use. This
 repository is a security review/reference lab, not a production certification.
+
+
+## Enterprise AWS Bedrock + AgentCore deployment review
+
+This repository also includes the production deployment design requested in the Enterprise Agent Deployment Architecture Review:
+
+- [Architecture decision record: model, Regions, IAM, VPC, residency and cost controls](docs/adr-enterprise-bedrock-agentcore.md)
+- [AgentCore Cedar policy matrix and policy examples](docs/agentcore-cedar-policy-matrix.md)
+- [Misbehaving-agent incident response and rollback runbook](docs/incident-response-agentcore.md)
+- [Agent release evaluation plan and promotion gates](docs/evaluation-plan.md)
+- [Production deployment readiness checklist](docs/deployment-checklist.md)
+
+The AWS design uses ap-south-1 as its proposed primary Region and explicitly gates model/feature availability and residency approval. It is a documented reference architecture, not a claim that AWS infrastructure has been provisioned or certified.
